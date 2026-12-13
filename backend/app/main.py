@@ -13,6 +13,7 @@ from app.core.rate_limit import RateLimiter
 from app.core.redis import RedisManager
 from app.graph.client import Neo4jClient
 from app.middleware.request_logging import RequestLoggingMiddleware
+from app.middleware.security import RequestSizeLimitMiddleware, SecurityHeadersMiddleware
 from app.services.email_service import build_email_provider
 
 
@@ -51,13 +52,16 @@ def create_application(settings: Settings | None = None) -> FastAPI:
         title=resolved_settings.APP_NAME,
         version=resolved_settings.APP_VERSION,
         description="Intelligent Knowledge Graph Visualization — Unisys PS-01 API",
-        docs_url="/docs",
-        redoc_url="/redoc",
-        openapi_url=f"{resolved_settings.API_V1_PREFIX}/openapi.json",
+        docs_url="/docs" if resolved_settings.docs_enabled else None,
+        redoc_url="/redoc" if resolved_settings.docs_enabled else None,
+        openapi_url=f"{resolved_settings.API_V1_PREFIX}/openapi.json" if resolved_settings.docs_enabled else None,
         lifespan=lifespan,
     )
 
     app.state.settings = resolved_settings
+    # Ensure every dependency factory observes the settings object used to build this app,
+    # which is critical for isolated tests and for multi-environment deployments.
+    app.dependency_overrides[get_settings] = lambda: resolved_settings
     app.state.mysql = MySQLManager(resolved_settings)
     app.state.neo4j = Neo4jClient(resolved_settings)
     app.state.redis = RedisManager(resolved_settings)
@@ -67,10 +71,12 @@ def create_application(settings: Settings | None = None) -> FastAPI:
         CORSMiddleware,
         allow_origins=resolved_settings.cors_origins,
         allow_credentials=True,
-        allow_methods=["*"],
-        allow_headers=["*"],
+        allow_methods=resolved_settings.cors_methods,
+        allow_headers=resolved_settings.cors_headers,
     )
     app.add_middleware(RequestLoggingMiddleware)
+    app.add_middleware(RequestSizeLimitMiddleware, settings=resolved_settings)
+    app.add_middleware(SecurityHeadersMiddleware, settings=resolved_settings)
 
     register_exception_handlers(app)
     app.include_router(api_v1_router, prefix=resolved_settings.API_V1_PREFIX)

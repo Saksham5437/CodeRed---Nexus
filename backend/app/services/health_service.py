@@ -26,11 +26,12 @@ class HealthService(BaseService):
         neo4j_health = await self._neo4j.check_health()
         redis_health = await self._redis.check_health()
 
-        dependencies = {
-            "mysql": mysql_health,
-            "neo4j": neo4j_health,
-            "redis": redis_health,
-        }
+        dependencies = {"mysql": mysql_health, "neo4j": neo4j_health, "redis": redis_health}
+        if self._settings.is_production:
+            dependencies = {
+                name: health.model_copy(update={"detail": None})
+                for name, health in dependencies.items()
+            }
 
         all_healthy = all(dep.status == "healthy" for dep in dependencies.values())
 
@@ -38,6 +39,6 @@ class HealthService(BaseService):
             status="ok" if all_healthy else "degraded",
             service=self._settings.APP_NAME,
             version=self._settings.APP_VERSION,
-            environment=self._settings.ENVIRONMENT,
+            environment="production" if self._settings.is_production else self._settings.ENVIRONMENT,
             dependencies=dependencies,
         )

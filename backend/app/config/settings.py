@@ -27,6 +27,9 @@ class Settings(BaseSettings):
     DEBUG: bool = False
     LOG_LEVEL: str = "INFO"
     API_V1_PREFIX: str = "/api/v1"
+    ENABLE_API_DOCS: bool = True
+    MAX_REQUEST_BODY_BYTES: int = 12 * 1024 * 1024
+    TRUST_PROXY_HEADERS: bool = False
 
     # Service URLs
     FRONTEND_URL: str = "http://localhost:5173"
@@ -95,6 +98,26 @@ class Settings(BaseSettings):
     @property
     def cors_origins(self) -> list[str]:
         return [origin.strip() for origin in self.FRONTEND_URL.split(",") if origin.strip()]
+
+    @property
+    def is_production(self) -> bool:
+        return self.ENVIRONMENT == "production"
+
+    @property
+    def docs_enabled(self) -> bool:
+        return self.ENABLE_API_DOCS and not self.is_production
+
+    @property
+    def secure_cookies(self) -> bool:
+        return self.COOKIE_SECURE or self.is_production
+
+    @property
+    def cors_methods(self) -> list[str]:
+        return ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]
+
+    @property
+    def cors_headers(self) -> list[str]:
+        return ["Authorization", "Content-Type", "X-CSRF-Token", "X-Request-ID"]
 
     @property
     def missing_mysql_fields(self) -> list[str]:

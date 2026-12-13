@@ -70,7 +70,7 @@ def _set_auth_cookies(
         value=refresh_token,
         max_age=max_age_seconds,
         httponly=True,
-        secure=settings.COOKIE_SECURE,
+        secure=settings.secure_cookies,
         samesite=settings.COOKIE_SAMESITE,
         path=f"{settings.API_V1_PREFIX}/auth",
     )
@@ -79,7 +79,7 @@ def _set_auth_cookies(
         value=generate_opaque_token(24),
         max_age=max_age_seconds,
         httponly=False,
-        secure=settings.COOKIE_SECURE,
+        secure=settings.secure_cookies,
         samesite=settings.COOKIE_SAMESITE,
         path="/",
     )

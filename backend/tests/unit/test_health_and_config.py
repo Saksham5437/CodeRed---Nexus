@@ -43,3 +43,25 @@ def test_openapi_docs_accessible() -> None:
     assert docs_res.status_code == 200
     assert schema_res.status_code == 200
     assert schema_res.json()["info"]["title"] == test_settings.APP_NAME
+
+
+def test_production_disables_docs_and_masks_dependency_details() -> None:
+    test_settings = Settings(
+        _env_file=None,
+        ENVIRONMENT="production",
+        ENABLE_API_DOCS=True,
+        JWT_SECRET_KEY="test-secret-key-for-unit-tests-only",
+    )
+    app = create_application(settings=test_settings)
+
+    with TestClient(app) as client:
+        docs_res = client.get("/docs")
+        health_res = client.get("/api/v1/health")
+
+    assert docs_res.status_code == 404
+    assert health_res.status_code == 200
+    assert health_res.json()["environment"] == "production"
+    assert all(item["detail"] is None for item in health_res.json()["dependencies"].values())
+    assert health_res.headers["X-Content-Type-Options"] == "nosniff"
+    assert health_res.headers["X-Frame-Options"] == "DENY"
+    assert "Strict-Transport-Security" in health_res.headers

@@ -21,10 +21,11 @@ def get_rate_limiter(request: Request) -> RateLimiter:
     return request.app.state.rate_limiter
 
 
-def get_client_ip(request: Request) -> str:
-    forwarded = request.headers.get("X-Forwarded-For")
-    if forwarded:
-        return forwarded.split(",")[0].strip()
+def get_client_ip(request: Request, settings: Settings | None = None) -> str:
+    if settings is not None and settings.TRUST_PROXY_HEADERS:
+        forwarded = request.headers.get("X-Forwarded-For")
+        if forwarded:
+            return forwarded.split(",")[0].strip()
     return request.client.host if request.client else "unknown"
 
 
@@ -37,7 +38,7 @@ def rate_limit(scope: str, max_requests_attr: str):
         limiter: RateLimiter = Depends(get_rate_limiter),
     ) -> None:
         max_requests = getattr(settings, max_requests_attr)
-        client_ip = get_client_ip(request)
+        client_ip = get_client_ip(request, settings)
         await limiter.enforce(
             key=f"{scope}:{client_ip}",
             max_requests=max_requests,
