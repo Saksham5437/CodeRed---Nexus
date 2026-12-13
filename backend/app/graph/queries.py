@@ -12,7 +12,7 @@ EDGES_BETWEEN_NODE_IDS = """
 MATCH (s:Entity {workspace_id: $workspace_id})-[r:RELATES_TO {workspace_id: $workspace_id}]->(t:Entity {workspace_id: $workspace_id})
 WHERE s.id IN $node_ids AND t.id IN $node_ids
   AND ($relationship_types IS NULL OR r.relationship_type IN $relationship_types)
-RETURN r, s.id AS source_id, t.id AS target_id
+RETURN properties(r) AS r, s.id AS source_id, t.id AS target_id
 LIMIT $limit
 """
 
@@ -50,14 +50,14 @@ MATCH (n:Entity {workspace_id: $workspace_id, id: $node_id})
 OPTIONAL MATCH (n)-[out_r:RELATES_TO {workspace_id: $workspace_id}]->(out_n:Entity {workspace_id: $workspace_id})
 OPTIONAL MATCH (in_n:Entity {workspace_id: $workspace_id})-[in_r:RELATES_TO {workspace_id: $workspace_id}]->(n)
 RETURN n,
-       collect(DISTINCT {rel: out_r, src: n.id, dst: out_n.id, neighbor: out_n}) AS outgoing,
-       collect(DISTINCT {rel: in_r, src: in_n.id, dst: n.id, neighbor: in_n}) AS incoming
+       collect(DISTINCT {rel: properties(out_r), src: n.id, dst: out_n.id, neighbor: out_n}) AS outgoing,
+       collect(DISTINCT {rel: properties(in_r), src: in_n.id, dst: n.id, neighbor: in_n}) AS incoming
 """
 
 LIST_RELATIONSHIPS_PAGINATED = """
 MATCH (s:Entity {workspace_id: $workspace_id})-[r:RELATES_TO {workspace_id: $workspace_id}]->(t:Entity {workspace_id: $workspace_id})
 WHERE ($relationship_types IS NULL OR r.relationship_type IN $relationship_types)
-RETURN r, s.id AS source_id, t.id AS target_id
+RETURN properties(r) AS r, s.id AS source_id, t.id AS target_id
 ORDER BY r.relationship_type ASC, s.name ASC
 SKIP $offset
 LIMIT $limit
@@ -73,12 +73,12 @@ SEARCH_NODES = """
 MATCH (n:Entity {workspace_id: $workspace_id})
 WHERE ($entity_types IS NULL OR n.entity_type IN $entity_types)
   AND (
-    toLower(n.name) CONTAINS toLower($query)
-    OR toLower(coalesce(n.description, '')) CONTAINS toLower($query)
-    OR toLower(n.id) CONTAINS toLower($query)
+    toLower(n.name) CONTAINS toLower($search_query)
+    OR toLower(coalesce(n.description, '')) CONTAINS toLower($search_query)
+    OR toLower(n.id) CONTAINS toLower($search_query)
   )
 RETURN n
-ORDER BY CASE WHEN toLower(n.name) STARTS WITH toLower($query) THEN 0 ELSE 1 END, n.abstraction_level ASC, n.name ASC
+ORDER BY CASE WHEN toLower(n.name) STARTS WITH toLower($search_query) THEN 0 ELSE 1 END, n.abstraction_level ASC, n.name ASC
 LIMIT $limit
 """
 
@@ -88,7 +88,7 @@ WITH collect(n)[0..$node_limit] AS nodes
 UNWIND nodes AS s
 OPTIONAL MATCH (s)-[r:RELATES_TO {workspace_id: $workspace_id}]->(t:Entity {workspace_id: $workspace_id})
 WHERE t IN nodes
-RETURN nodes, collect(DISTINCT {rel: r, src: s.id, dst: t.id}) AS edges
+RETURN nodes, collect(DISTINCT {rel: properties(r), src: s.id, dst: t.id}) AS edges
 """
 
 GRAPH_STATISTICS = """
@@ -122,7 +122,7 @@ SET e.id = node.id, e.workspace_id = $workspace_id,
     e.name = coalesce(node.name, e.name),
     e.entity_type = node.entity_type,
     e.description = coalesce(node.description, e.description, ''),
-    e.metadata = coalesce(e.metadata, {}) + coalesce(node.metadata, {}),
+    e.metadata = node.metadata_json,
     e.source = $source_name,
     e.ingestion_version = $version
 WITH collect(e) AS created
@@ -132,7 +132,7 @@ MATCH (t:Entity {uid: $workspace_id + ':' + rel.target_id})
 MERGE (s)-[r:RELATES_TO {uid: $workspace_id + ':' + rel.id}]->(t)
 SET r.id = rel.id, r.workspace_id = $workspace_id,
     r.relationship_type = rel.relationship_type,
-    r.metadata = coalesce(r.metadata, {}) + coalesce(rel.metadata, {}),
+    r.metadata = rel.metadata_json,
     r.source = $source_name, r.ingestion_version = $version
 RETURN size(created) AS entity_count, count(r) AS relationship_count
 """

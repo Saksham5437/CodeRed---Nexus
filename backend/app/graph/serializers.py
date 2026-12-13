@@ -1,3 +1,4 @@
+import json
 from typing import Any
 
 from app.graph.models import EntityType, RelationshipType
@@ -10,6 +11,18 @@ def _serialize_timestamp(value: Any) -> str | None:
     if hasattr(value, "isoformat"):
         return str(value.isoformat())
     return str(value)
+
+
+def _serialize_metadata(value: Any) -> dict[str, Any]:
+    if isinstance(value, dict):
+        return value
+    if isinstance(value, str):
+        try:
+            parsed = json.loads(value)
+        except json.JSONDecodeError:
+            return {}
+        return parsed if isinstance(parsed, dict) else {}
+    return {}
 
 
 def serialize_node(record_node: Any) -> GraphNodeOut:
@@ -35,6 +48,7 @@ def serialize_node(record_node: Any) -> GraphNodeOut:
         "source",
         "is_demo",
         "created_at",
+        "metadata",
     }
     metadata = {k: v for k, v in props.items() if k not in reserved_keys and v is not None}
 
@@ -51,7 +65,7 @@ def serialize_node(record_node: Any) -> GraphNodeOut:
         source=props.get("source"),
         is_demo=bool(props.get("is_demo", False)),
         created_at=_serialize_timestamp(props.get("created_at")),
-        metadata=metadata,
+        metadata={**_serialize_metadata(props.get("metadata")), **metadata},
     )
 
 
@@ -77,6 +91,7 @@ def serialize_edge(
         "description",
         "is_demo",
         "created_at",
+        "metadata",
     }
     metadata = {k: v for k, v in props.items() if k not in reserved_keys and v is not None}
 
@@ -89,5 +104,5 @@ def serialize_edge(
         direction="directed",
         description=str(props.get("description") or ""),
         is_demo=bool(props.get("is_demo", False)),
-        metadata=metadata,
+        metadata={**_serialize_metadata(props.get("metadata")), **metadata},
     )

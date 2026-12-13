@@ -228,7 +228,7 @@ class GraphRepository:
             res = await session.run(
                 queries.SEARCH_NODES,
                 workspace_id=workspace_id,
-                query=query,
+                search_query=query,
                 entity_types=entity_types,
                 limit=limit,
                 timeout=self._conn.query_timeout,
@@ -295,8 +295,19 @@ class GraphRepository:
         return await self._conn.execute_read(_work)
 
     async def publish_ingestion(self, *, workspace_id: str, source_name: str, version: int, entities: list[dict], relationships: list[dict]) -> tuple[int, int]:
+        import json
+
+        entity_payload = [
+            {**item, "metadata_json": json.dumps(item.get("metadata") or {}, separators=(",", ":"))}
+            for item in entities
+        ]
+        relationship_payload = [
+            {**item, "metadata_json": json.dumps(item.get("metadata") or {}, separators=(",", ":"))}
+            for item in relationships
+        ]
+
         async def _work(session: Any) -> tuple[int, int]:
-            result = await session.run(queries.PUBLISH_INGESTION, workspace_id=workspace_id, source_name=source_name, version=version, entities=entities, relationships=relationships, timeout=self._conn.query_timeout)
+            result = await session.run(queries.PUBLISH_INGESTION, workspace_id=workspace_id, source_name=source_name, version=version, entities=entity_payload, relationships=relationship_payload, timeout=self._conn.query_timeout)
             row = await result.single()
             return (int(row.get("entity_count") or 0), int(row.get("relationship_count") or 0)) if row else (0, 0)
         return await self._conn.execute_write(_work)

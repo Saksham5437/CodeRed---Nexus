@@ -116,7 +116,7 @@ class IngestionService:
         total = int(self.db.scalar(select(func.count()).select_from(IngestionJob).where(IngestionJob.user_id == user.id, IngestionJob.workspace_id == ws_id)) or 0)
         return IngestionListDto(workspace_id=workspace_id, items=[self.to_dto(item) for item in items], total=total, offset=offset, limit=limit)
 
-    def approve(self, *, job_id: str, user: User, approve: bool, comment: str) -> IngestionJob:
+    async def approve(self, *, job_id: str, user: User, approve: bool, comment: str) -> IngestionJob:
         job = self.get_job(job_id=job_id, user=user)
         if job.status != "READY_FOR_REVIEW":
             raise BadRequestError("Only jobs with no validation errors can be approved.")
@@ -126,17 +126,16 @@ class IngestionService:
             self.db.commit()
             return job
         version = int(self.db.scalar(select(func.max(IngestionVersion.version_number)).where(IngestionVersion.workspace_id == job.workspace_id)) or 0) + 1
-        entity_count, relationship_count = self._publish_sync(job, version)
+        entity_count, relationship_count = await self._publish(job, version)
         job.status, job.stage, job.progress = "PUBLISHED", "published", 100
         self.db.add(IngestionVersion(job_id=job.id, workspace_id=job.workspace_id, version_number=version, published_entities=entity_count, published_relationships=relationship_count))
         self.db.commit()
         return job
 
-    def _publish_sync(self, job: IngestionJob, version: int) -> tuple[int, int]:
-        import asyncio
+    async def _publish(self, job: IngestionJob, version: int) -> tuple[int, int]:
         entities = [item for item in job.entities if item["status"] in {"valid", "duplicate"}]
         relationships = [item for item in job.relationships if item["status"] == "valid"]
-        return asyncio.run(self.graph.publish_ingestion(workspace_id=str(job.workspace_id), source_name=job.source_name, version=version, entities=entities, relationships=relationships))
+        return await self.graph.publish_ingestion(workspace_id=str(job.workspace_id), source_name=job.source_name, version=version, entities=entities, relationships=relationships)
 
     @staticmethod
     def to_dto(job: IngestionJob) -> IngestionJobDto:

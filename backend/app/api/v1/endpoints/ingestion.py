@@ -40,8 +40,8 @@ def get_job(job_id: str, current_user: User = Depends(require_roles(UserRole.USE
 
 
 @router.post("/jobs/{job_id}/approval", response_model=IngestionJobDto)
-def approve_job(job_id: str, payload: IngestionApprovalRequest, db: Session = Depends(get_db_session), current_user: User = Depends(require_roles(UserRole.USER, UserRole.ADMIN)), service: IngestionService = Depends(get_service)) -> IngestionJobDto:
-    result = service.approve(job_id=job_id, user=current_user, approve=payload.approve, comment=payload.comment)
+async def approve_job(job_id: str, payload: IngestionApprovalRequest, db: Session = Depends(get_db_session), current_user: User = Depends(require_roles(UserRole.USER, UserRole.ADMIN)), service: IngestionService = Depends(get_service)) -> IngestionJobDto:
+    result = await service.approve(job_id=job_id, user=current_user, approve=payload.approve, comment=payload.comment)
     db.commit()
     return service.to_dto(result)
 
