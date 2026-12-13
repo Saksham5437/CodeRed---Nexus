@@ -31,6 +31,9 @@ const ImpactAnalysisBoundaryPage = lazy(() =>
     default: m.ImpactAnalysisBoundaryPage,
   })),
 );
+const IngestionPage = lazy(() =>
+  import('@/user/ingestion/pages/IngestionPage').then((m) => ({ default: m.IngestionPage })),
+);
 const GraphSearchPage = lazy(() =>
   import('@/user/graph-search/pages/GraphSearchPage').then((m) => ({
     default: m.GraphSearchPage,
@@ -107,6 +110,7 @@ export function AppRoutes() {
               </Suspense>
             }
           />
+          <Route path="ingestion" element={<Suspense fallback={<RouteLoadingFallback />}><IngestionPage /></Suspense>} />
           <Route
             path="search"
             element={

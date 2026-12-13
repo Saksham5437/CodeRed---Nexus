@@ -110,6 +110,33 @@ RETURN total_nodes,
        has_demo
 """
 
+LIST_WORKSPACE_ENTITY_IDS = """
+MATCH (n:Entity {workspace_id: $workspace_id})
+RETURN collect(n.id) AS ids
+"""
+
+PUBLISH_INGESTION = """
+UNWIND $entities AS node
+MERGE (e:Entity {uid: $workspace_id + ':' + node.id})
+SET e.id = node.id, e.workspace_id = $workspace_id,
+    e.name = coalesce(node.name, e.name),
+    e.entity_type = node.entity_type,
+    e.description = coalesce(node.description, e.description, ''),
+    e.metadata = coalesce(e.metadata, {}) + coalesce(node.metadata, {}),
+    e.source = $source_name,
+    e.ingestion_version = $version
+WITH collect(e) AS created
+UNWIND $relationships AS rel
+MATCH (s:Entity {uid: $workspace_id + ':' + rel.source_id})
+MATCH (t:Entity {uid: $workspace_id + ':' + rel.target_id})
+MERGE (s)-[r:RELATES_TO {uid: $workspace_id + ':' + rel.id}]->(t)
+SET r.id = rel.id, r.workspace_id = $workspace_id,
+    r.relationship_type = rel.relationship_type,
+    r.metadata = coalesce(r.metadata, {}) + coalesce(rel.metadata, {}),
+    r.source = $source_name, r.ingestion_version = $version
+RETURN size(created) AS entity_count, count(r) AS relationship_count
+"""
+
 MERGE_DEMO_NODES = """
 WITH $workspace_id AS ws_id, $nodes AS nodes
 UNWIND nodes AS node

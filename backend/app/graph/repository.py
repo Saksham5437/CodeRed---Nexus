@@ -287,6 +287,20 @@ class GraphRepository:
                 raise
             raise GraphDatabaseError(f"Failed to read workspace snapshot: {exc}") from exc
 
+    async def get_workspace_entity_ids(self, *, workspace_id: str) -> set[str]:
+        async def _work(session: Any) -> set[str]:
+            result = await session.run(queries.LIST_WORKSPACE_ENTITY_IDS, workspace_id=workspace_id, timeout=self._conn.query_timeout)
+            row = await result.single()
+            return {str(item) for item in (row.get("ids") or [])} if row else set()
+        return await self._conn.execute_read(_work)
+
+    async def publish_ingestion(self, *, workspace_id: str, source_name: str, version: int, entities: list[dict], relationships: list[dict]) -> tuple[int, int]:
+        async def _work(session: Any) -> tuple[int, int]:
+            result = await session.run(queries.PUBLISH_INGESTION, workspace_id=workspace_id, source_name=source_name, version=version, entities=entities, relationships=relationships, timeout=self._conn.query_timeout)
+            row = await result.single()
+            return (int(row.get("entity_count") or 0), int(row.get("relationship_count") or 0)) if row else (0, 0)
+        return await self._conn.execute_write(_work)
+
     async def get_statistics(self, *, workspace_id: str) -> GraphStatisticsResponse:
         async def _work(session: Any) -> GraphStatisticsResponse:
             res = await session.run(

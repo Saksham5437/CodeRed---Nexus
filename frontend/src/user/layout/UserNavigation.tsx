@@ -6,6 +6,7 @@ import {
   GitBranch,
   HelpCircle,
   History,
+  Upload,
   LayoutDashboard,
   Search,
   Settings,
@@ -27,6 +28,7 @@ const MAIN_NAV: readonly NavEntry[] = [
   { label: 'AI Assistant', to: ROUTES.USER.ASSISTANT, icon: Bot },
   { label: 'Impact Analysis', to: ROUTES.USER.IMPACT_ANALYSIS, icon: Activity },
   { label: 'Graph Search', to: ROUTES.USER.SEARCH, icon: Search },
+  { label: 'Data Ingestion', to: ROUTES.USER.INGESTION, icon: Upload },
 ];
 
 const MANAGEMENT_NAV: readonly NavEntry[] = [

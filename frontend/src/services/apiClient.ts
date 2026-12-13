@@ -112,7 +112,7 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
   const token = useAuthStore.getState().accessToken;
 
   const requestHeaders = new Headers(headers);
-  if (!requestHeaders.has('Content-Type') && body !== undefined) {
+  if (!requestHeaders.has('Content-Type') && body !== undefined && !(body instanceof FormData)) {
     requestHeaders.set('Content-Type', 'application/json');
   }
   if (token) {
@@ -130,7 +130,7 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
     method,
     credentials: 'include',
     headers: requestHeaders,
-    body: body !== undefined ? JSON.stringify(body) : undefined,
+    body: body instanceof FormData ? body : body !== undefined ? JSON.stringify(body) : undefined,
   });
 
   if (

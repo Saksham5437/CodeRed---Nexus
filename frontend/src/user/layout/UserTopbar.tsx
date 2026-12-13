@@ -13,6 +13,7 @@ const ROUTE_META: Record<string, { title: string; breadcrumb: string }> = {
   [ROUTES.USER.DASHBOARD]: { title: 'Overview', breadcrumb: 'Overview' },
   [ROUTES.USER.EXPLORER]: { title: 'Knowledge Explorer', breadcrumb: 'Knowledge Explorer' },
   [ROUTES.USER.ASSISTANT]: { title: 'AI Assistant', breadcrumb: 'AI Assistant' },
+  [ROUTES.USER.INGESTION]: { title: 'Data Ingestion', breadcrumb: 'Data Ingestion' },
   [ROUTES.USER.IMPACT_ANALYSIS]: { title: 'Impact Analysis', breadcrumb: 'Impact Analysis' },
   [ROUTES.USER.SEARCH]: { title: 'Graph Search', breadcrumb: 'Graph Search' },
   [ROUTES.USER.WORKSPACES]: { title: 'Workspaces', breadcrumb: 'Workspaces' },

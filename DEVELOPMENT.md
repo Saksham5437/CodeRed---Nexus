@@ -177,3 +177,7 @@ pytest                # Run unit & integration suites
 ## Phase 07: Advanced Impact Analysis
 
 Impact analysis is available at `/app/impact-analysis` and under `/api/v1/impact`. It performs bounded, read-only Neo4j traversal using relationship semantics from the graph engine, classifies affected entities by path depth, and persists structured analysis history in MySQL. Run the `20261213_0004` Alembic migration before using persistence endpoints.
+
+## Phase 08: Enterprise Data Ingestion
+
+Enterprise ingestion is available at `/app/ingestion` and under `/api/v1/ingestion`. Supported sources are CSV, JSON, and SQL DDL. All sources are staged and validated in MySQL, require explicit approval, and publish through workspace-scoped Neo4j upserts. Run migration `20261213_0005` before enabling the feature.

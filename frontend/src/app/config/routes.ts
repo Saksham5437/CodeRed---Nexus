@@ -13,6 +13,7 @@ export const ROUTES = {
     EXPLORER: '/app/explorer',
     ASSISTANT: '/app/assistant',
     IMPACT_ANALYSIS: '/app/impact-analysis',
+    INGESTION: '/app/ingestion',
     SEARCH: '/app/search',
     WORKSPACES: '/app/workspaces',
     HISTORY: '/app/history',

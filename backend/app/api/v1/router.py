@@ -4,6 +4,7 @@ from app.api.v1.endpoints.assistant import router as assistant_router
 from app.api.v1.endpoints.dashboard import router as dashboard_router
 from app.api.v1.endpoints.graph import router as graph_router
 from app.api.v1.endpoints.impact import router as impact_router
+from app.api.v1.endpoints.ingestion import router as ingestion_router
 from app.api.v1.endpoints.health import router as health_router
 from app.api.v1.endpoints.notifications import router as notifications_router
 from app.api.v1.endpoints.search import router as search_router
@@ -22,3 +23,4 @@ api_v1_router.include_router(search_router)
 api_v1_router.include_router(graph_router)
 api_v1_router.include_router(assistant_router)
 api_v1_router.include_router(impact_router)
+api_v1_router.include_router(ingestion_router)
