@@ -80,9 +80,12 @@ class Settings(BaseSettings):
     DEV_MAILBOX_PATH: str = ".dev_mailbox.jsonl"
 
     # AI / LLM Provider
-    LLM_PROVIDER: str = "openai"
+    LLM_PROVIDER: str = Field(default="")
     LLM_API_KEY: str = Field(default="")
     LLM_MODEL: str = "gpt-4o-mini"
+    LLM_BASE_URL: str = Field(default="")
+    LLM_TIMEOUT_SECONDS: float = Field(default=30.0)
+    AI_RATE_LIMIT_PER_MINUTE: int = Field(default=20)
 
     @field_validator("LOG_LEVEL")
     @classmethod
@@ -115,6 +118,15 @@ class Settings(BaseSettings):
             and bool(self.SMTP_HOST.strip())
             and bool(self.SMTP_FROM_EMAIL.strip())
         )
+
+    @property
+    def is_llm_configured(self) -> bool:
+        provider = self.LLM_PROVIDER.strip().lower()
+        if not provider:
+            return False
+        if provider == "ollama":
+            return bool(self.LLM_MODEL.strip())
+        return bool(self.LLM_API_KEY.strip() and self.LLM_MODEL.strip())
 
     @property
     def mysql_url(self) -> URL | None:

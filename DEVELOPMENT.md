@@ -174,3 +174,6 @@ npm run build         # Production Vite bundle
 cd backend
 pytest                # Run unit & integration suites
 ```
+## Phase 07: Advanced Impact Analysis
+
+Impact analysis is available at `/app/impact-analysis` and under `/api/v1/impact`. It performs bounded, read-only Neo4j traversal using relationship semantics from the graph engine, classifies affected entities by path depth, and persists structured analysis history in MySQL. Run the `20261213_0004` Alembic migration before using persistence endpoints.

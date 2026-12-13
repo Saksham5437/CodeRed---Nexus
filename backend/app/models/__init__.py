@@ -1,3 +1,5 @@
+from app.models.assistant import AIConversation, AIMessage
+from app.models.impact_analysis import ImpactAnalysis
 from app.models.base import Base
 from app.models.user import EmailVerification, PasswordReset, Session, User
 from app.models.workspace import (
@@ -17,4 +19,7 @@ __all__ = [
     "WorkspaceActivity",
     "UserNotification",
     "UserPreference",
+    "AIConversation",
+    "AIMessage",
+    "ImpactAnalysis",
 ]
