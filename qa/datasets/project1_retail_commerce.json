@@ -1,0 +1,214 @@
+{
+  "entities": [
+    {
+      "id": "ret-app",
+      "entity_type": "APPLICATION",
+      "name": "RETAIL_COMMERCE_PLATFORM",
+      "description": "Omnichannel retail commerce suite",
+      "metadata": {
+        "criticality": "high",
+        "tier": "tier-1"
+      }
+    },
+    {
+      "id": "ret-mod-cust",
+      "entity_type": "MODULE",
+      "name": "CUSTOMER_DOMAIN_MODULE",
+      "description": "Customer profile & loyalty module",
+      "metadata": {
+        "criticality": "high"
+      }
+    },
+    {
+      "id": "ret-mod-ord",
+      "entity_type": "MODULE",
+      "name": "ORDER_PROCESSING_MODULE",
+      "description": "Order orchestration & checkout",
+      "metadata": {
+        "criticality": "critical"
+      }
+    },
+    {
+      "id": "ret-mod-inv",
+      "entity_type": "MODULE",
+      "name": "INVENTORY_MODULE",
+      "description": "SKU stock reservation & warehouse sync",
+      "metadata": {
+        "criticality": "critical"
+      }
+    },
+    {
+      "id": "ret-api-checkout",
+      "entity_type": "API",
+      "name": "CHECKOUT_API",
+      "description": "POST /checkout public commerce gateway",
+      "metadata": {
+        "criticality": "critical"
+      }
+    },
+    {
+      "id": "ret-svc-order",
+      "entity_type": "SERVICE",
+      "name": "ORDER_PROCESSING_SERVICE",
+      "description": "Validates cart, reserves stock, triggers payment",
+      "metadata": {
+        "criticality": "critical"
+      }
+    },
+    {
+      "id": "ret-svc-inv",
+      "entity_type": "SERVICE",
+      "name": "INVENTORY_ALLOCATION_SERVICE",
+      "description": "Real-time inventory availability & reservation",
+      "metadata": {
+        "criticality": "critical"
+      }
+    },
+    {
+      "id": "ret-svc-pay",
+      "entity_type": "SERVICE",
+      "name": "RETAIL_PAYMENT_SERVICE",
+      "description": "Captures card & wallet payments",
+      "metadata": {
+        "criticality": "critical"
+      }
+    },
+    {
+      "id": "ret-prg-sync",
+      "entity_type": "PROGRAM",
+      "name": "INVENTORY_RECONCILIATION_BATCH",
+      "description": "Nightly SKU stock reconciliation",
+      "metadata": {
+        "criticality": "medium"
+      }
+    },
+    {
+      "id": "ret-fn-tax",
+      "entity_type": "FUNCTION",
+      "name": "CALCULATE_ORDER_TAX",
+      "description": "Regional VAT/GST tax calculation",
+      "metadata": {
+        "criticality": "high"
+      }
+    },
+    {
+      "id": "ret-rule-stock",
+      "entity_type": "BUSINESS_RULE",
+      "name": "PREVENT_NEGATIVE_INVENTORY_RULE",
+      "description": "Blocks checkout when available stock < requested qty",
+      "metadata": {
+        "criticality": "high"
+      }
+    },
+    {
+      "id": "ret-db",
+      "entity_type": "DATABASE",
+      "name": "RETAIL_CORE_DB",
+      "description": "Primary retail OLTP database",
+      "metadata": {
+        "criticality": "critical"
+      }
+    },
+    {
+      "id": "ret-rpt-sales",
+      "entity_type": "REPORT",
+      "name": "DAILY_REVENUE_REPORT",
+      "description": "Executive daily gross merchandise value report",
+      "metadata": {
+        "criticality": "medium"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "ret-r1",
+      "source_id": "ret-app",
+      "target_id": "ret-mod-cust",
+      "relationship_type": "CONTAINS"
+    },
+    {
+      "id": "ret-r2",
+      "source_id": "ret-app",
+      "target_id": "ret-mod-ord",
+      "relationship_type": "CONTAINS"
+    },
+    {
+      "id": "ret-r3",
+      "source_id": "ret-app",
+      "target_id": "ret-mod-inv",
+      "relationship_type": "CONTAINS"
+    },
+    {
+      "id": "ret-r4",
+      "source_id": "ret-api-checkout",
+      "target_id": "ret-svc-order",
+      "relationship_type": "CALLS"
+    },
+    {
+      "id": "ret-r5",
+      "source_id": "ret-mod-ord",
+      "target_id": "ret-svc-order",
+      "relationship_type": "CONTAINS"
+    },
+    {
+      "id": "ret-r6",
+      "source_id": "ret-mod-inv",
+      "target_id": "ret-svc-inv",
+      "relationship_type": "CONTAINS"
+    },
+    {
+      "id": "ret-r7",
+      "source_id": "ret-svc-order",
+      "target_id": "ret-svc-inv",
+      "relationship_type": "CALLS"
+    },
+    {
+      "id": "ret-r8",
+      "source_id": "ret-svc-order",
+      "target_id": "ret-svc-pay",
+      "relationship_type": "CALLS"
+    },
+    {
+      "id": "ret-r9",
+      "source_id": "ret-svc-order",
+      "target_id": "ret-fn-tax",
+      "relationship_type": "USES"
+    },
+    {
+      "id": "ret-r10",
+      "source_id": "ret-svc-inv",
+      "target_id": "ret-rule-stock",
+      "relationship_type": "IMPLEMENTS"
+    },
+    {
+      "id": "ret-r11",
+      "source_id": "ret-prg-sync",
+      "target_id": "ret-svc-inv",
+      "relationship_type": "DEPENDS_ON"
+    },
+    {
+      "id": "ret-r12",
+      "source_id": "ret-svc-order",
+      "target_id": "ret-db",
+      "relationship_type": "WRITES_TO"
+    },
+    {
+      "id": "ret-r13",
+      "source_id": "ret-svc-inv",
+      "target_id": "ret-db",
+      "relationship_type": "READS_FROM"
+    },
+    {
+      "id": "ret-r14",
+      "source_id": "ret-rpt-sales",
+      "target_id": "ret-db",
+      "relationship_type": "READS_FROM"
+    },
+    {
+      "id": "ret-r15",
+      "source_id": "ret-rpt-sales",
+      "target_id": "ret-svc-pay",
+      "relationship_type": "DEPENDS_ON"
+    }
+  ]
+}

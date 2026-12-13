@@ -1,0 +1,171 @@
+{
+  "entities": [
+    {
+      "id": "bnk-app",
+      "entity_type": "APPLICATION",
+      "name": "CORE_BANKING_PLATFORM",
+      "description": "Enterprise retail & commercial banking suite",
+      "metadata": {
+        "criticality": "critical"
+      }
+    },
+    {
+      "id": "bnk-mod-acct",
+      "entity_type": "MODULE",
+      "name": "CUSTOMER_ACCOUNTS_MODULE",
+      "description": "KYC & account lifecycle",
+      "metadata": {
+        "criticality": "high"
+      }
+    },
+    {
+      "id": "bnk-mod-tx",
+      "entity_type": "MODULE",
+      "name": "TRANSACTION_PROCESSING_MODULE",
+      "description": "Real-time ledger posting & clearing",
+      "metadata": {
+        "criticality": "critical"
+      }
+    },
+    {
+      "id": "bnk-svc-auth",
+      "entity_type": "SERVICE",
+      "name": "BANKING_AUTH_SERVICE",
+      "description": "MFA & PSD2 session security",
+      "metadata": {
+        "criticality": "critical"
+      }
+    },
+    {
+      "id": "bnk-svc-tx",
+      "entity_type": "SERVICE",
+      "name": "TRANSACTION_PROCESSING_SERVICE",
+      "description": "Atomic debit/credit engine",
+      "metadata": {
+        "criticality": "critical"
+      }
+    },
+    {
+      "id": "bnk-svc-pay",
+      "entity_type": "SERVICE",
+      "name": "WIRE_PAYMENT_SERVICE",
+      "description": "SWIFT / ACH settlement gateway",
+      "metadata": {
+        "criticality": "critical"
+      }
+    },
+    {
+      "id": "bnk-svc-fraud",
+      "entity_type": "SERVICE",
+      "name": "FRAUD_DETECTION_SERVICE",
+      "description": "Real-time anomaly & velocity scoring",
+      "metadata": {
+        "criticality": "critical"
+      }
+    },
+    {
+      "id": "bnk-svc-loan",
+      "entity_type": "SERVICE",
+      "name": "LOAN_UNDERWRITING_SERVICE",
+      "description": "Credit scoring & loan origination",
+      "metadata": {
+        "criticality": "high"
+      }
+    },
+    {
+      "id": "bnk-rule-aml",
+      "entity_type": "BUSINESS_RULE",
+      "name": "AML_COMPLIANCE_RULE",
+      "description": "Flags single transfers > $10,000 for regulatory review",
+      "metadata": {
+        "criticality": "critical"
+      }
+    },
+    {
+      "id": "bnk-db",
+      "entity_type": "DATABASE",
+      "name": "LEDGER_CORE_DB",
+      "description": "Double-entry financial ledger DB",
+      "metadata": {
+        "criticality": "critical"
+      }
+    },
+    {
+      "id": "bnk-rpt-reg",
+      "entity_type": "REPORT",
+      "name": "REGULATORY_COMPLIANCE_REPORT",
+      "description": "Daily central bank audit submission",
+      "metadata": {
+        "criticality": "high"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "bnk-r1",
+      "source_id": "bnk-app",
+      "target_id": "bnk-mod-acct",
+      "relationship_type": "CONTAINS"
+    },
+    {
+      "id": "bnk-r2",
+      "source_id": "bnk-app",
+      "target_id": "bnk-mod-tx",
+      "relationship_type": "CONTAINS"
+    },
+    {
+      "id": "bnk-r3",
+      "source_id": "bnk-svc-tx",
+      "target_id": "bnk-svc-auth",
+      "relationship_type": "DEPENDS_ON"
+    },
+    {
+      "id": "bnk-r4",
+      "source_id": "bnk-svc-pay",
+      "target_id": "bnk-svc-tx",
+      "relationship_type": "CALLS"
+    },
+    {
+      "id": "bnk-r5",
+      "source_id": "bnk-svc-tx",
+      "target_id": "bnk-svc-fraud",
+      "relationship_type": "TRIGGERS"
+    },
+    {
+      "id": "bnk-r6",
+      "source_id": "bnk-svc-fraud",
+      "target_id": "bnk-rule-aml",
+      "relationship_type": "IMPLEMENTS"
+    },
+    {
+      "id": "bnk-r7",
+      "source_id": "bnk-svc-loan",
+      "target_id": "bnk-svc-fraud",
+      "relationship_type": "CALLS"
+    },
+    {
+      "id": "bnk-r8",
+      "source_id": "bnk-svc-tx",
+      "target_id": "bnk-db",
+      "relationship_type": "WRITES_TO"
+    },
+    {
+      "id": "bnk-r9",
+      "source_id": "bnk-svc-loan",
+      "target_id": "bnk-db",
+      "relationship_type": "READS_FROM"
+    },
+    {
+      "id": "bnk-r10",
+      "source_id": "bnk-rpt-reg",
+      "target_id": "bnk-db",
+      "relationship_type": "READS_FROM"
+    },
+    {
+      "id": "bnk-r11",
+      "source_id": "bnk-rpt-reg",
+      "target_id": "bnk-rule-aml",
+      "relationship_type": "DEPENDS_ON"
+    }
+  ]
+}

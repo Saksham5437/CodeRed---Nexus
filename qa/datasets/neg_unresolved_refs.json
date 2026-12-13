@@ -1,0 +1,17 @@
+{
+  "entities": [
+    {
+      "id": "orphan-svc",
+      "entity_type": "SERVICE",
+      "name": "ORPHAN_SERVICE"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "bad-rel",
+      "source_id": "orphan-svc",
+      "target_id": "MISSING_TARGET",
+      "relationship_type": "CALLS"
+    }
+  ]
+}

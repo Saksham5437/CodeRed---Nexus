@@ -1,0 +1,135 @@
+{
+  "entities": [
+    {
+      "id": "log-app",
+      "entity_type": "APPLICATION",
+      "name": "LOGISTICS_SUPPLY_CHAIN_PLATFORM",
+      "description": "Global freight & fulfillment orchestration",
+      "metadata": {
+        "criticality": "high"
+      }
+    },
+    {
+      "id": "log-mod-wh",
+      "entity_type": "MODULE",
+      "name": "WAREHOUSE_MANAGEMENT_MODULE",
+      "description": "Bin slotting, pick/pack & dock dispatch",
+      "metadata": {
+        "criticality": "high"
+      }
+    },
+    {
+      "id": "log-svc-ship",
+      "entity_type": "SERVICE",
+      "name": "SHIPMENT_TRACKING_SERVICE",
+      "description": "Real-time GPS & carrier milestone events",
+      "metadata": {
+        "criticality": "critical"
+      }
+    },
+    {
+      "id": "log-svc-fleet",
+      "entity_type": "SERVICE",
+      "name": "FLEET_MANAGEMENT_SERVICE",
+      "description": "Vehicle telemetry & driver dispatch",
+      "metadata": {
+        "criticality": "high"
+      }
+    },
+    {
+      "id": "log-svc-route",
+      "entity_type": "SERVICE",
+      "name": "ROUTE_OPTIMIZATION_ENGINE",
+      "description": "Dynamic ETA & multi-stop routing",
+      "metadata": {
+        "criticality": "high"
+      }
+    },
+    {
+      "id": "log-svc-deliv",
+      "entity_type": "SERVICE",
+      "name": "LAST_MILE_DELIVERY_SERVICE",
+      "description": "Proof-of-delivery & customer SMS alerts",
+      "metadata": {
+        "criticality": "high"
+      }
+    },
+    {
+      "id": "log-svc-invsync",
+      "entity_type": "SERVICE",
+      "name": "INVENTORY_SYNC_SERVICE",
+      "description": "Cross-warehouse stock replication",
+      "metadata": {
+        "criticality": "high"
+      }
+    },
+    {
+      "id": "log-svc-vendor",
+      "entity_type": "SERVICE",
+      "name": "VENDOR_PORTAL_SERVICE",
+      "description": "Supplier ASN & PO fulfillment",
+      "metadata": {
+        "criticality": "medium"
+      }
+    },
+    {
+      "id": "log-db",
+      "entity_type": "DATABASE",
+      "name": "LOGISTICS_TELEMETRY_DB",
+      "description": "Shipment & fleet telemetry store",
+      "metadata": {
+        "criticality": "high"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "log-r1",
+      "source_id": "log-app",
+      "target_id": "log-mod-wh",
+      "relationship_type": "CONTAINS"
+    },
+    {
+      "id": "log-r2",
+      "source_id": "log-svc-deliv",
+      "target_id": "log-svc-ship",
+      "relationship_type": "DEPENDS_ON"
+    },
+    {
+      "id": "log-r3",
+      "source_id": "log-svc-route",
+      "target_id": "log-svc-fleet",
+      "relationship_type": "DEPENDS_ON"
+    },
+    {
+      "id": "log-r4",
+      "source_id": "log-svc-ship",
+      "target_id": "log-svc-route",
+      "relationship_type": "CALLS"
+    },
+    {
+      "id": "log-r5",
+      "source_id": "log-mod-wh",
+      "target_id": "log-svc-invsync",
+      "relationship_type": "TRIGGERS"
+    },
+    {
+      "id": "log-r6",
+      "source_id": "log-svc-vendor",
+      "target_id": "log-svc-invsync",
+      "relationship_type": "CALLS"
+    },
+    {
+      "id": "log-r7",
+      "source_id": "log-svc-ship",
+      "target_id": "log-db",
+      "relationship_type": "WRITES_TO"
+    },
+    {
+      "id": "log-r8",
+      "source_id": "log-svc-deliv",
+      "target_id": "log-db",
+      "relationship_type": "READS_FROM"
+    }
+  ]
+}

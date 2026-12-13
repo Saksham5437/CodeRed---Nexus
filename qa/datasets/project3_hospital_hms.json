@@ -1,0 +1,177 @@
+{
+  "entities": [
+    {
+      "id": "hms-app",
+      "entity_type": "APPLICATION",
+      "name": "HOSPITAL_MANAGEMENT_SYSTEM",
+      "description": "Clinical & administrative hospital platform",
+      "metadata": {
+        "criticality": "critical"
+      }
+    },
+    {
+      "id": "hms-mod-pat",
+      "entity_type": "MODULE",
+      "name": "PATIENT_MANAGEMENT_MODULE",
+      "description": "Patient registration & demographic index",
+      "metadata": {
+        "criticality": "critical"
+      }
+    },
+    {
+      "id": "hms-mod-emr",
+      "entity_type": "MODULE",
+      "name": "ELECTRONIC_MEDICAL_RECORDS",
+      "description": "Clinical notes, diagnoses & vitals",
+      "metadata": {
+        "criticality": "critical"
+      }
+    },
+    {
+      "id": "hms-svc-appt",
+      "entity_type": "SERVICE",
+      "name": "APPOINTMENT_SCHEDULER_SERVICE",
+      "description": "Doctor availability & slot booking",
+      "metadata": {
+        "criticality": "high"
+      }
+    },
+    {
+      "id": "hms-svc-doc",
+      "entity_type": "SERVICE",
+      "name": "DOCTOR_DIRECTORY_SERVICE",
+      "description": "Physician credentialing & rosters",
+      "metadata": {
+        "criticality": "medium"
+      }
+    },
+    {
+      "id": "hms-svc-pharm",
+      "entity_type": "SERVICE",
+      "name": "PHARMACY_DISPENSING_SERVICE",
+      "description": "E-prescription verification & stock",
+      "metadata": {
+        "criticality": "critical"
+      }
+    },
+    {
+      "id": "hms-svc-lab",
+      "entity_type": "SERVICE",
+      "name": "LABORATORY_RESULTS_SERVICE",
+      "description": "Diagnostic lab orders & reporting",
+      "metadata": {
+        "criticality": "high"
+      }
+    },
+    {
+      "id": "hms-svc-bill",
+      "entity_type": "SERVICE",
+      "name": "HOSPITAL_BILLING_SERVICE",
+      "description": "Inpatient/outpatient charge capture",
+      "metadata": {
+        "criticality": "high"
+      }
+    },
+    {
+      "id": "hms-svc-ins",
+      "entity_type": "SERVICE",
+      "name": "INSURANCE_CLAIMS_SERVICE",
+      "description": "Payer eligibility & claim adjudication",
+      "metadata": {
+        "criticality": "high"
+      }
+    },
+    {
+      "id": "hms-db",
+      "entity_type": "DATABASE",
+      "name": "CLINICAL_EMR_DB",
+      "description": "Encrypted clinical records store",
+      "metadata": {
+        "criticality": "critical"
+      }
+    },
+    {
+      "id": "hms-rule-hipaa",
+      "entity_type": "BUSINESS_RULE",
+      "name": "CLINICAL_ACCESS_AUDIT_RULE",
+      "description": "Requires physician-patient relationship check for EMR reads",
+      "metadata": {
+        "criticality": "critical"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "hms-r1",
+      "source_id": "hms-app",
+      "target_id": "hms-mod-pat",
+      "relationship_type": "CONTAINS"
+    },
+    {
+      "id": "hms-r2",
+      "source_id": "hms-app",
+      "target_id": "hms-mod-emr",
+      "relationship_type": "CONTAINS"
+    },
+    {
+      "id": "hms-r3",
+      "source_id": "hms-svc-appt",
+      "target_id": "hms-mod-pat",
+      "relationship_type": "DEPENDS_ON"
+    },
+    {
+      "id": "hms-r4",
+      "source_id": "hms-svc-appt",
+      "target_id": "hms-svc-doc",
+      "relationship_type": "CALLS"
+    },
+    {
+      "id": "hms-r5",
+      "source_id": "hms-mod-emr",
+      "target_id": "hms-mod-pat",
+      "relationship_type": "DEPENDS_ON"
+    },
+    {
+      "id": "hms-r6",
+      "source_id": "hms-svc-pharm",
+      "target_id": "hms-mod-emr",
+      "relationship_type": "READS_FROM"
+    },
+    {
+      "id": "hms-r7",
+      "source_id": "hms-svc-lab",
+      "target_id": "hms-mod-emr",
+      "relationship_type": "WRITES_TO"
+    },
+    {
+      "id": "hms-r8",
+      "source_id": "hms-svc-bill",
+      "target_id": "hms-svc-pharm",
+      "relationship_type": "DEPENDS_ON"
+    },
+    {
+      "id": "hms-r9",
+      "source_id": "hms-svc-bill",
+      "target_id": "hms-svc-lab",
+      "relationship_type": "DEPENDS_ON"
+    },
+    {
+      "id": "hms-r10",
+      "source_id": "hms-svc-ins",
+      "target_id": "hms-svc-bill",
+      "relationship_type": "CALLS"
+    },
+    {
+      "id": "hms-r11",
+      "source_id": "hms-mod-emr",
+      "target_id": "hms-db",
+      "relationship_type": "WRITES_TO"
+    },
+    {
+      "id": "hms-r12",
+      "source_id": "hms-mod-emr",
+      "target_id": "hms-rule-hipaa",
+      "relationship_type": "IMPLEMENTS"
+    }
+  ]
+}

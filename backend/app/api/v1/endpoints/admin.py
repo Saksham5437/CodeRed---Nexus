@@ -70,7 +70,7 @@ def list_users(offset: int = Query(0, ge=0), limit: int = Query(25, ge=1, le=100
 
 @router.patch("/users/{user_id}/status", response_model=AdminUserDto)
 def update_user_status(user_id: uuid.UUID, payload: AdminUserStatusRequest, current_user: User = Depends(require_roles(UserRole.ADMIN)), db: Session = Depends(get_db_session), service: AdminService = Depends(get_admin_service)) -> AdminUserDto:
-    user = service.update_user_status(uuid.UUID(user_id), payload.is_active, current_user)
+    user = service.update_user_status(user_id, payload.is_active, current_user)
     db.commit()
     return _user_dto(user)
 

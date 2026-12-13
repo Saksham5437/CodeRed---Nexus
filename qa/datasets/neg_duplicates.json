@@ -1,0 +1,15 @@
+{
+  "entities": [
+    {
+      "id": "dup-1",
+      "entity_type": "SERVICE",
+      "name": "DUP_SVC"
+    },
+    {
+      "id": "dup-1",
+      "entity_type": "SERVICE",
+      "name": "DUP_SVC"
+    }
+  ],
+  "relationships": []
+}

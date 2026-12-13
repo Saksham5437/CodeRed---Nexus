@@ -1,0 +1,11 @@
+CREATE TABLE STUDENTS (
+  student_id VARCHAR(36) PRIMARY KEY,
+  roll_number VARCHAR(32) NOT NULL,
+  program_code VARCHAR(16) NOT NULL
+);
+CREATE TABLE COURSE_ENROLLMENTS (
+  enrollment_id VARCHAR(36) PRIMARY KEY,
+  student_id VARCHAR(36) NOT NULL,
+  course_code VARCHAR(16) NOT NULL,
+  FOREIGN KEY (student_id) REFERENCES STUDENTS(student_id)
+);

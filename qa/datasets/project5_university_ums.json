@@ -1,0 +1,162 @@
+{
+  "entities": [
+    {
+      "id": "uni-app",
+      "entity_type": "APPLICATION",
+      "name": "UNIVERSITY_MANAGEMENT_SYSTEM",
+      "description": "Academic & campus administration platform",
+      "metadata": {
+        "criticality": "high"
+      }
+    },
+    {
+      "id": "uni-mod-stu",
+      "entity_type": "MODULE",
+      "name": "STUDENT_MANAGEMENT_MODULE",
+      "description": "Admissions, enrollment & student profiles",
+      "metadata": {
+        "criticality": "high"
+      }
+    },
+    {
+      "id": "uni-mod-fac",
+      "entity_type": "MODULE",
+      "name": "FACULTY_MANAGEMENT_MODULE",
+      "description": "Faculty workload & department assignments",
+      "metadata": {
+        "criticality": "medium"
+      }
+    },
+    {
+      "id": "uni-svc-reg",
+      "entity_type": "SERVICE",
+      "name": "COURSE_REGISTRATION_SERVICE",
+      "description": "Prerequisite validation & seat allocation",
+      "metadata": {
+        "criticality": "critical"
+      }
+    },
+    {
+      "id": "uni-svc-att",
+      "entity_type": "SERVICE",
+      "name": "ATTENDANCE_TRACKING_SERVICE",
+      "description": "Lecture attendance & minimum threshold checks",
+      "metadata": {
+        "criticality": "medium"
+      }
+    },
+    {
+      "id": "uni-svc-exam",
+      "entity_type": "SERVICE",
+      "name": "EXAMINATION_SCHEDULER_SERVICE",
+      "description": "Hall tickets & exam timetables",
+      "metadata": {
+        "criticality": "high"
+      }
+    },
+    {
+      "id": "uni-svc-res",
+      "entity_type": "SERVICE",
+      "name": "RESULTS_GRADING_SERVICE",
+      "description": "GPA computation & transcript publishing",
+      "metadata": {
+        "criticality": "critical"
+      }
+    },
+    {
+      "id": "uni-svc-fee",
+      "entity_type": "SERVICE",
+      "name": "TUITION_FEE_SERVICE",
+      "description": "Semester invoicing & scholarship ledger",
+      "metadata": {
+        "criticality": "high"
+      }
+    },
+    {
+      "id": "uni-svc-lib",
+      "entity_type": "SERVICE",
+      "name": "LIBRARY_MANAGEMENT_SERVICE",
+      "description": "Catalog circulation & clearance holds",
+      "metadata": {
+        "criticality": "low"
+      }
+    },
+    {
+      "id": "uni-db",
+      "entity_type": "DATABASE",
+      "name": "ACADEMIC_RECORDS_DB",
+      "description": "Central student & transcript database",
+      "metadata": {
+        "criticality": "critical"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "uni-r1",
+      "source_id": "uni-app",
+      "target_id": "uni-mod-stu",
+      "relationship_type": "CONTAINS"
+    },
+    {
+      "id": "uni-r2",
+      "source_id": "uni-app",
+      "target_id": "uni-mod-fac",
+      "relationship_type": "CONTAINS"
+    },
+    {
+      "id": "uni-r3",
+      "source_id": "uni-svc-reg",
+      "target_id": "uni-mod-stu",
+      "relationship_type": "DEPENDS_ON"
+    },
+    {
+      "id": "uni-r4",
+      "source_id": "uni-svc-reg",
+      "target_id": "uni-mod-fac",
+      "relationship_type": "READS_FROM"
+    },
+    {
+      "id": "uni-r5",
+      "source_id": "uni-svc-att",
+      "target_id": "uni-svc-reg",
+      "relationship_type": "DEPENDS_ON"
+    },
+    {
+      "id": "uni-r6",
+      "source_id": "uni-svc-exam",
+      "target_id": "uni-svc-reg",
+      "relationship_type": "DEPENDS_ON"
+    },
+    {
+      "id": "uni-r7",
+      "source_id": "uni-svc-exam",
+      "target_id": "uni-svc-att",
+      "relationship_type": "READS_FROM"
+    },
+    {
+      "id": "uni-r8",
+      "source_id": "uni-svc-res",
+      "target_id": "uni-svc-exam",
+      "relationship_type": "DEPENDS_ON"
+    },
+    {
+      "id": "uni-r9",
+      "source_id": "uni-svc-fee",
+      "target_id": "uni-svc-reg",
+      "relationship_type": "TRIGGERS"
+    },
+    {
+      "id": "uni-r10",
+      "source_id": "uni-svc-lib",
+      "target_id": "uni-mod-stu",
+      "relationship_type": "DEPENDS_ON"
+    },
+    {
+      "id": "uni-r11",
+      "source_id": "uni-svc-res",
+      "target_id": "uni-db",
+      "relationship_type": "WRITES_TO"
+    }
+  ]
+}

@@ -1,0 +1,527 @@
+{
+  "run_id": "044e2e",
+  "infrastructure": {
+    "status_code": 200,
+    "body": {
+      "status": "ok",
+      "service": "Intelligent Knowledge Graph Platform",
+      "version": "0.1.0",
+      "environment": "development",
+      "dependencies": {
+        "mysql": {
+          "status": "healthy",
+          "detail": null
+        },
+        "neo4j": {
+          "status": "healthy",
+          "detail": null
+        },
+        "redis": {
+          "status": "healthy",
+          "detail": null
+        }
+      }
+    }
+  },
+  "users": [
+    {
+      "label": "User A (Admin)",
+      "id": "e34038f6-4610-4b17-b016-b564a532349c",
+      "email": "sakshambk2020+qa_admin_044e2e@gmail.com",
+      "role": "admin",
+      "argon2_verified": true
+    },
+    {
+      "label": "User B (Standard)",
+      "id": "d008b0d2-f38b-4358-bb61-b0fcd83b5bd4",
+      "email": "sakshambk2020+qa_userb_044e2e@gmail.com",
+      "role": "user",
+      "argon2_verified": true
+    },
+    {
+      "label": "User C (Restricted)",
+      "id": "314a549b-bd39-4189-b5e6-21775b2a6ee4",
+      "email": "sakshambk2020+qa_userc_044e2e@gmail.com",
+      "role": "user",
+      "argon2_verified": true
+    }
+  ],
+  "auth_tests": [
+    {
+      "name": "Invalid email rejected (422)",
+      "status": 422
+    },
+    {
+      "name": "Weak password rejected (422)",
+      "status": 429
+    },
+    {
+      "name": "Duplicate email rejected (409)",
+      "status": 409
+    },
+    {
+      "name": "Wrong password rejected (401)",
+      "status": 401
+    },
+    {
+      "name": "Refresh token rotation (200)",
+      "status": 200
+    },
+    {
+      "name": "User B blocked from admin endpoint (403)",
+      "status": 403
+    },
+    {
+      "name": "User A admin users & monitoring (200)",
+      "status": 200
+    },
+    {
+      "name": "Admin toggle user status BUG-01 fixed (200)",
+      "status": 200
+    }
+  ],
+  "workspaces": [
+    {
+      "id": "84393dcc-0f33-49e7-8a7a-fb77afcc786e",
+      "name": "Retail Commerce Workspace",
+      "owner": "User B (Standard)"
+    },
+    {
+      "id": "3406edb0-eaad-48bd-b9fb-0161139a6e93",
+      "name": "Banking & Financial Workspace",
+      "owner": "User B (Standard)"
+    },
+    {
+      "id": "38c2e8e4-42d8-4a97-ba0d-cd7b1a0f4bc4",
+      "name": "Hospital HMS Workspace",
+      "owner": "User B (Standard)"
+    },
+    {
+      "id": "0aa4aa9c-1c14-41f5-bc34-beb26c6a03bf",
+      "name": "Logistics Chain Workspace",
+      "owner": "User A (Admin)"
+    },
+    {
+      "id": "1fa705b4-0d25-4e55-b67e-e40cc8cb1251",
+      "name": "University UMS Workspace",
+      "owner": "User A (Admin)"
+    }
+  ],
+  "ingestion_projects": [
+    {
+      "project": "Project 1 \u2014 Retail Commerce Platform",
+      "workspace_id": "84393dcc-0f33-49e7-8a7a-fb77afcc786e",
+      "files": [
+        {
+          "file": "project1_retail_commerce.json",
+          "format": "json",
+          "entities": 13,
+          "relationships": 15,
+          "duplicates": 0,
+          "upload_ms": 24.63,
+          "publish_ms": 110.01,
+          "status": "PUBLISHED"
+        },
+        {
+          "file": "project1_retail_schema.sql",
+          "format": "sql",
+          "entities": 13,
+          "relationships": 12,
+          "duplicates": 0,
+          "upload_ms": 25.24,
+          "publish_ms": 90.78,
+          "status": "PUBLISHED"
+        },
+        {
+          "file": "project1_retail_links.csv",
+          "format": "csv",
+          "entities": 0,
+          "relationships": 3,
+          "duplicates": 0,
+          "upload_ms": 28.45,
+          "publish_ms": 50.34,
+          "status": "PUBLISHED"
+        }
+      ]
+    },
+    {
+      "project": "Project 2 \u2014 Banking & Financial Services",
+      "workspace_id": "3406edb0-eaad-48bd-b9fb-0161139a6e93",
+      "files": [
+        {
+          "file": "project2_banking_platform.json",
+          "format": "json",
+          "entities": 11,
+          "relationships": 11,
+          "duplicates": 0,
+          "upload_ms": 23.09,
+          "publish_ms": 83.9,
+          "status": "PUBLISHED"
+        },
+        {
+          "file": "project2_banking_ledger.sql",
+          "format": "sql",
+          "entities": 8,
+          "relationships": 7,
+          "duplicates": 0,
+          "upload_ms": 18.58,
+          "publish_ms": 60.97,
+          "status": "PUBLISHED"
+        }
+      ]
+    },
+    {
+      "project": "Project 3 \u2014 Hospital Management System",
+      "workspace_id": "38c2e8e4-42d8-4a97-ba0d-cd7b1a0f4bc4",
+      "files": [
+        {
+          "file": "project3_hospital_hms.json",
+          "format": "json",
+          "entities": 11,
+          "relationships": 12,
+          "duplicates": 0,
+          "upload_ms": 16.57,
+          "publish_ms": 89.22,
+          "status": "PUBLISHED"
+        },
+        {
+          "file": "project3_hospital_emr.sql",
+          "format": "sql",
+          "entities": 8,
+          "relationships": 7,
+          "duplicates": 0,
+          "upload_ms": 26.33,
+          "publish_ms": 61.59,
+          "status": "PUBLISHED"
+        }
+      ]
+    },
+    {
+      "project": "Project 4 \u2014 Logistics & Supply Chain",
+      "workspace_id": "0aa4aa9c-1c14-41f5-bc34-beb26c6a03bf",
+      "files": [
+        {
+          "file": "project4_logistics_chain.json",
+          "format": "json",
+          "entities": 9,
+          "relationships": 8,
+          "duplicates": 0,
+          "upload_ms": 26.95,
+          "publish_ms": 61.93,
+          "status": "PUBLISHED"
+        }
+      ]
+    },
+    {
+      "project": "Project 5 \u2014 University Management System",
+      "workspace_id": "1fa705b4-0d25-4e55-b67e-e40cc8cb1251",
+      "files": [
+        {
+          "file": "project5_university_ums.json",
+          "format": "json",
+          "entities": 10,
+          "relationships": 11,
+          "duplicates": 0,
+          "upload_ms": 22.6,
+          "publish_ms": 79.99,
+          "status": "PUBLISHED"
+        },
+        {
+          "file": "project5_university_schema.sql",
+          "format": "sql",
+          "entities": 8,
+          "relationships": 7,
+          "duplicates": 0,
+          "upload_ms": 17.56,
+          "publish_ms": 80.86,
+          "status": "PUBLISHED"
+        }
+      ]
+    }
+  ],
+  "negative_ingestion": [
+    {
+      "case": "Empty file rejected (400)",
+      "http_status": 400,
+      "job_status": "REJECTED_SYNC"
+    },
+    {
+      "case": "Unsupported .py extension rejected (400)",
+      "http_status": 400,
+      "job_status": "REJECTED_SYNC"
+    },
+    {
+      "case": "Path traversal + bad ext rejected (400)",
+      "http_status": 400,
+      "job_status": "REJECTED_SYNC"
+    },
+    {
+      "case": "Malformed JSON fails validation",
+      "http_status": 202,
+      "job_status": "FAILED",
+      "error_count": 0
+    },
+    {
+      "case": "Missing entity_type CSV fails validation",
+      "http_status": 202,
+      "job_status": "FAILED",
+      "error_count": 0
+    },
+    {
+      "case": "Unresolved target fails validation",
+      "http_status": 202,
+      "job_status": "FAILED",
+      "error_count": 1
+    }
+  ],
+  "mysql_counts": {
+    "users": 13,
+    "sessions": 35,
+    "workspaces": 11,
+    "ingestion_jobs": 31,
+    "ingestion_sources": 31,
+    "ingestion_approvals": 21,
+    "ingestion_versions": 21,
+    "impact_analyses": 6,
+    "workspace_activities": 33
+  },
+  "neo4j_counts": {
+    "39e728d2-d7a9-4041-b550-a63cf0b03403": {
+      "nodes": 42,
+      "relationships": 49
+    },
+    "09de0c14-13d8-4419-945d-9fe70707c23b": {
+      "nodes": 26,
+      "relationships": 30
+    },
+    "1761435c-22be-4ea0-a110-39cf3c0878c1": {
+      "nodes": 19,
+      "relationships": 18
+    },
+    "36eecd6d-55f4-42ef-b197-c9e45f8d5282": {
+      "nodes": 19,
+      "relationships": 19
+    },
+    "1ab1c014-3b8a-4822-8e8a-9ed01140a7f5": {
+      "nodes": 9,
+      "relationships": 8
+    },
+    "4bc38de9-ed28-4754-b510-ff77fd065c4b": {
+      "nodes": 18,
+      "relationships": 18
+    },
+    "84393dcc-0f33-49e7-8a7a-fb77afcc786e": {
+      "nodes": 26,
+      "relationships": 30
+    },
+    "3406edb0-eaad-48bd-b9fb-0161139a6e93": {
+      "nodes": 19,
+      "relationships": 18
+    },
+    "38c2e8e4-42d8-4a97-ba0d-cd7b1a0f4bc4": {
+      "nodes": 19,
+      "relationships": 19
+    },
+    "0aa4aa9c-1c14-41f5-bc34-beb26c6a03bf": {
+      "nodes": 9,
+      "relationships": 8
+    },
+    "1fa705b4-0d25-4e55-b67e-e40cc8cb1251": {
+      "nodes": 18,
+      "relationships": 18
+    }
+  },
+  "explorer_tests": [
+    {
+      "workspace": "Retail Commerce Workspace",
+      "overview_nodes": 10,
+      "total_nodes": 26,
+      "total_relationships": 30,
+      "search_hits": 2,
+      "expanded_neighbors": 7,
+      "upstream_count": 10,
+      "downstream_count": 10,
+      "overview_ms": 218.55,
+      "search_ms": 36.42,
+      "expand_ms": 49.43
+    },
+    {
+      "workspace": "Banking & Financial Workspace",
+      "overview_nodes": 10,
+      "total_nodes": 19,
+      "total_relationships": 18,
+      "search_hits": 6,
+      "expanded_neighbors": 4,
+      "upstream_count": 2,
+      "downstream_count": 6,
+      "overview_ms": 65.18,
+      "search_ms": 38.59,
+      "expand_ms": 39.24
+    },
+    {
+      "workspace": "Hospital HMS Workspace",
+      "overview_nodes": 10,
+      "total_nodes": 19,
+      "total_relationships": 19,
+      "search_hits": 1,
+      "expanded_neighbors": 6,
+      "upstream_count": 5,
+      "downstream_count": 4,
+      "overview_ms": 59.58,
+      "search_ms": 31.51,
+      "expand_ms": 39.66
+    },
+    {
+      "workspace": "Logistics Chain Workspace",
+      "overview_nodes": 9,
+      "total_nodes": 9,
+      "total_relationships": 8,
+      "search_hits": 2,
+      "expanded_neighbors": 3,
+      "upstream_count": 3,
+      "downstream_count": 3,
+      "overview_ms": 51.99,
+      "search_ms": 35.95,
+      "expand_ms": 39.14
+    },
+    {
+      "workspace": "University UMS Workspace",
+      "overview_nodes": 10,
+      "total_nodes": 18,
+      "total_relationships": 18,
+      "search_hits": 1,
+      "expanded_neighbors": 5,
+      "upstream_count": 5,
+      "downstream_count": 4,
+      "overview_ms": 52.34,
+      "search_ms": 26.49,
+      "expand_ms": 30.95
+    }
+  ],
+  "assistant_tests": [
+    {
+      "endpoint": "/assistant/health",
+      "status": 200,
+      "body": {
+        "status": "unconfigured",
+        "provider": null,
+        "model": "gpt-4o-mini",
+        "detail": "Configure LLM_PROVIDER, LLM_API_KEY, and LLM_MODEL on the backend to enable AI reasoning."
+      }
+    },
+    {
+      "endpoint": "/assistant/suggestions (Retail)",
+      "status": 200,
+      "suggestion_count": 6
+    },
+    {
+      "endpoint": "/assistant/query (unconfigured LLM)",
+      "status": 503,
+      "body": {
+        "code": "CONFIGURATION_ERROR",
+        "message": "AI LLM provider is not configured. Set LLM_PROVIDER, LLM_API_KEY, and LLM_MODEL on the backend.",
+        "details": null
+      }
+    }
+  ],
+  "impact_tests": [
+    {
+      "workspace": "Retail Commerce Workspace",
+      "target_id": "ret-svc-inv",
+      "scenario": "MODIFY_SERVICE",
+      "total_affected": 22,
+      "direct_affected": 6,
+      "indirect_affected": 10,
+      "transitive_affected": 6,
+      "risk_category": "HIGH",
+      "risk_status": "complete",
+      "paths_found": 22,
+      "duration_ms": 63.91
+    },
+    {
+      "workspace": "Banking & Financial Workspace",
+      "target_id": "bnk-svc-tx",
+      "scenario": "MODIFY_SERVICE",
+      "total_affected": 7,
+      "direct_affected": 4,
+      "indirect_affected": 3,
+      "transitive_affected": 0,
+      "risk_category": "MEDIUM",
+      "risk_status": "complete",
+      "paths_found": 7,
+      "duration_ms": 36.83
+    },
+    {
+      "workspace": "Hospital HMS Workspace",
+      "target_id": "table:PATIENT_RECORDS",
+      "scenario": "MODIFY_TABLE_STRUCTURE",
+      "total_affected": 7,
+      "direct_affected": 4,
+      "indirect_affected": 3,
+      "transitive_affected": 0,
+      "risk_category": "MEDIUM",
+      "risk_status": "incomplete",
+      "paths_found": 7,
+      "duration_ms": 38.26
+    },
+    {
+      "workspace": "Logistics Chain Workspace",
+      "target_id": "log-svc-ship",
+      "scenario": "CHANGE_API_CONTRACT",
+      "total_affected": 4,
+      "direct_affected": 3,
+      "indirect_affected": 1,
+      "transitive_affected": 0,
+      "risk_category": "MEDIUM",
+      "risk_status": "complete",
+      "paths_found": 4,
+      "duration_ms": 42.53
+    },
+    {
+      "workspace": "University UMS Workspace",
+      "target_id": "uni-svc-reg",
+      "scenario": "MODIFY_SERVICE",
+      "total_affected": 9,
+      "direct_affected": 5,
+      "indirect_affected": 3,
+      "transitive_affected": 1,
+      "risk_category": "HIGH",
+      "risk_status": "complete",
+      "paths_found": 9,
+      "duration_ms": 42.83
+    }
+  ],
+  "security_tests": [
+    {
+      "test": "Unauthenticated /workspaces",
+      "status": 401,
+      "expected": 401
+    },
+    {
+      "test": "Malformed JWT rejected",
+      "status": 401,
+      "expected": 401
+    },
+    {
+      "test": "Cross-workspace graph access blocked (User C -> User B)",
+      "status": 403,
+      "expected": 403
+    },
+    {
+      "test": "Cross-workspace impact analysis blocked",
+      "status": 403,
+      "expected": 403
+    },
+    {
+      "test": "Cross-workspace ingestion jobs blocked",
+      "status": 403,
+      "expected": 403
+    }
+  ],
+  "performance_ms": {
+    "health_check": 9.48,
+    "register_with_smtp": 4821.51,
+    "login": 78.55
+  },
+  "bugs_discovered": []
+}

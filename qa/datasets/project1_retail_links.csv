@@ -1,0 +1,4 @@
+id,source_id,target_id,relationship_type,entity_type,name,description
+,ret-svc-order,table:RETAIL_ORDERS,WRITES_TO,,,
+,ret-svc-inv,table:RETAIL_INVENTORY,READS_FROM,,,
+,ret-rpt-sales,table:RETAIL_ORDERS,READS_FROM,,,
