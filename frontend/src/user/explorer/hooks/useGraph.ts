@@ -243,6 +243,7 @@ export function useGraph(
     isLoading: activeQuery.isLoading,
     isFetching: activeQuery.isFetching,
     error: activeQuery.error,
+    statisticsError: statisticsQuery.error,
     overviewMeta: overviewQuery.data,
     statistics: statisticsQuery.data,
     mergeDiscoveredElements,

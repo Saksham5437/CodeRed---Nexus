@@ -79,6 +79,7 @@ export function ExplorerPage() {
     activeTraversalLabel,
     isLoading,
     error,
+    statisticsError,
     overviewMeta,
     statistics,
     mergeDiscoveredElements,
@@ -163,11 +164,23 @@ export function ExplorerPage() {
   const selectedEdge = selectedEdgeId ? edgesMap[selectedEdgeId] : undefined;
   const fallbackNode = selectedNodeId ? nodesMap[selectedNodeId] : undefined;
 
+  const graphError = error ?? statisticsError;
+  const errorStatus =
+    graphError instanceof ApiClientError
+      ? graphError.status
+      : typeof graphError === 'object' && graphError !== null && 'status' in graphError
+        ? (graphError as { status?: unknown }).status
+        : undefined;
+  const errorCode =
+    graphError instanceof ApiClientError
+      ? graphError.code
+      : typeof graphError === 'object' && graphError !== null && 'code' in graphError
+        ? (graphError as { code?: unknown }).code
+        : undefined;
   const isNeo4jUnconfigured =
-    error instanceof ApiClientError &&
-    (error.status === 503 ||
-      error.code === 'CONFIGURATION_ERROR' ||
-      error.code === 'GRAPH_DATABASE_ERROR');
+    errorStatus === 503 ||
+    errorCode === 'CONFIGURATION_ERROR' ||
+    errorCode === 'GRAPH_DATABASE_ERROR';
 
   const isDemoDataset = Boolean(overviewMeta?.is_demo_dataset || statistics?.is_demo_dataset);
 
@@ -178,13 +191,18 @@ export function ExplorerPage() {
     if (!activeWorkspace) {
       return <GraphEmptyState mode="no-workspace" />;
     }
+    if (isNeo4jUnconfigured) {
+      return (
+        <GraphEmptyState
+          mode="unconfigured"
+          errorDetail={graphError instanceof Error ? graphError.message : undefined}
+        />
+      );
+    }
     if (isLoading && nodes.length === 0) {
       return <GraphLoadingState />;
     }
-    if (isNeo4jUnconfigured) {
-      return <GraphEmptyState mode="unconfigured" errorDetail={error.message} />;
-    }
-    if (error && nodes.length === 0) {
+    if (graphError && nodes.length === 0) {
       return (
         <div
           data-testid="graph-error-state"
@@ -193,7 +211,9 @@ export function ExplorerPage() {
           <p className="label-kicker text-[10px] text-amber">Query Error</p>
           <h2 className="heading-section mt-3 text-xl">Unable to load graph workspace.</h2>
           <p className="body-small mt-2 max-w-md text-foreground-secondary">
-            {error instanceof Error ? error.message : 'An unexpected graph query failure occurred.'}
+            {graphError instanceof Error
+              ? graphError.message
+              : 'An unexpected graph query failure occurred.'}
           </p>
           <button
             type="button"
