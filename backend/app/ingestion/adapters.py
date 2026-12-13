@@ -37,7 +37,7 @@ class ParsedSource:
 
 def _entity(raw: dict[str, Any], source: str) -> CandidateEntity:
     entity_type = str(raw.get("entity_type", "")).upper().strip()
-    entity_id = str(raw.get("id", "")).strip()
+    entity_id = str(raw.get("id") or raw.get("entity_id") or "").strip()
     name = str(raw.get("name", entity_id)).strip()
     if not entity_id or not name or entity_type not in {item.value for item in EntityType}:
         raise ValueError(f"{source}: entity requires a supported entity_type, id, and name")

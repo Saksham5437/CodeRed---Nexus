@@ -4,8 +4,8 @@ Phase 08 adds workspace-scoped, approval-gated graph ingestion at `/app/ingestio
 
 ## Supported formats
 
-- CSV: entity rows use `id,entity_type,name,description`; relationship rows use `id,source_id,target_id,relationship_type`.
-- JSON: an object containing `entities` and `relationships` arrays.
+- CSV: entity rows use `id` or catalog-export `entity_id`, plus `entity_type,name,description`; relationship rows use `id,source_id,target_id,relationship_type`.
+- JSON: an object containing `entities` and `relationships` arrays; entity records accept either `id` or catalog-export `entity_id`.
 - SQL DDL: `CREATE TABLE` definitions with columns and `FOREIGN KEY ... REFERENCES` clauses. DDL is parsed only; it is never executed.
 
 Uploaded files are limited to 10 MB and are processed in a FastAPI background task. The bounded upload bytes are not executed or exposed as a filesystem path. Redis records short-lived stage/progress information when configured; MySQL remains the source of truth for job state, candidates, validation errors, approvals, and published versions.
