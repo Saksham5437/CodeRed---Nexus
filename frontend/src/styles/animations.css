@@ -1,0 +1,40 @@
+/* ==========================================================================
+   Motion & Animation Tokens
+   Restrained editorial motion — no decorative bounces or glowing effects.
+   ========================================================================== */
+
+@keyframes editorial-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hairline-expand {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-editorial-in {
+  animation: editorial-fade-in var(--transition-base) var(--ease-editorial) both;
+}
+
+.animate-hairline {
+  transform-origin: left center;
+  animation: hairline-expand var(--transition-slow) var(--ease-editorial) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-editorial-in,
+  .animate-hairline {
+    animation: none;
+  }
+}

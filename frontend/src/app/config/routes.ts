@@ -1,0 +1,30 @@
+export const ROUTES = {
+  PUBLIC: {
+    HOME: '/',
+    LOGIN: '/login',
+    REGISTER: '/register',
+    FORGOT_PASSWORD: '/forgot-password',
+    RESET_PASSWORD: '/reset-password',
+    VERIFY_EMAIL: '/verify-email',
+  },
+  USER: {
+    ROOT: '/app',
+    DASHBOARD: '/app',
+    EXPLORER: '/app/explorer',
+    ASSISTANT: '/app/assistant',
+    IMPACT_ANALYSIS: '/app/impact-analysis',
+    SEARCH: '/app/search',
+    WORKSPACES: '/app/workspaces',
+    HISTORY: '/app/history',
+    SETTINGS: '/app/settings',
+    PROFILE: '/app/profile',
+  },
+  ADMIN: {
+    ROOT: '/admin',
+    DASHBOARD: '/admin',
+    USERS: '/admin/users',
+    MONITORING: '/admin/monitoring',
+    AUDIT_LOGS: '/admin/audit-logs',
+    SETTINGS: '/admin/settings',
+  },
+} as const;
