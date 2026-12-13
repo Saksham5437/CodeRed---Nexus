@@ -15,11 +15,11 @@ Audit scope covered the FastAPI application lifecycle and middleware, authentica
 | Medium | Docker services lacked consistent restart policy and application-level health checks. | Addressed in Phase 09 deployment changes |
 | Medium | CI ran core checks but did not include dependency vulnerability or migration verification gates. | Addressed in Phase 09 CI changes |
 | Medium | Ingestion background execution is process-local, so durable worker recovery is still a deployment limitation. | Remains open |
-| Low | Admin UI routes and the AI Assistant frontend remain boundary/placeholder surfaces despite backend foundations. | Remains open |
+| Low | Admin settings still needs a dedicated data-backed screen; the main admin, monitoring, audit, and assistant workflows are now implemented. | Partially open |
 
 ## Implemented hardening
 
-Phase 09 adds environment-aware security settings, secure headers, bounded request handling, tightened CORS, production Docker serving for the frontend, service health/restart policies, CI security checks, and deployment documentation. The existing MySQL, Neo4j, and Redis responsibilities remain unchanged.
+Phase 09 adds environment-aware security settings, secure headers, bounded request handling, tightened CORS, production Docker serving for the frontend, service health/restart policies, CI security checks, and deployment documentation. The AI Assistant now has a workspace-aware frontend backed by the existing assistant API, and admin users, monitoring, and audit-log screens use protected API endpoints and real database data. The existing MySQL, Neo4j, and Redis responsibilities remain unchanged.
 
 ## Deployment instructions
 
@@ -32,5 +32,5 @@ Phase 09 adds environment-aware security settings, secure headers, bounded reque
 
 ## Validation status
 
-Validation completed for this phase: 38 backend tests passed, frontend typecheck/lint/unit tests passed (21 tests), the frontend production build passed, `npm audit --audit-level=high` reported zero vulnerabilities, Python compilation passed, and `docker compose config` passed with supplied test secrets. `pip-audit` was added to CI but could not complete locally because its advisory-service lookup did not return; Docker image build was not executed because Docker Desktop was unavailable. Live MySQL, Neo4j, Redis, email, LLM, and browser E2E validation remain deployment-environment checks.
+Validation completed for this phase: 38 backend tests passed, frontend typecheck/lint/unit tests passed (21 tests), the frontend production build passed, `npm audit --audit-level=high` reported zero vulnerabilities, Python compilation passed, and `docker compose config` passed with supplied test secrets. `pip-audit` was added to CI but could not complete locally because its advisory-service lookup did not return; Docker image build was not executed because Docker Desktop was unavailable. Live MySQL, Neo4j, Redis, email, LLM, and browser E2E validation remain deployment-environment checks. The ingestion worker is still process-local and should move to a durable queue/worker before horizontally scaling ingestion.
 

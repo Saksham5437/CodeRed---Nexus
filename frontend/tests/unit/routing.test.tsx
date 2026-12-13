@@ -83,8 +83,7 @@ describe('Application Routing & RBAC Boundaries', () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByText('Admin Monitoring Boundary')).toBeInTheDocument();
-    expect(screen.getByTestId('route-placeholder')).toHaveAttribute('data-domain', 'admin');
+    expect(screen.getByText('Loading administrative data...')).toBeInTheDocument();
   });
 
   it('redirects non-admin user from admin route to user dashboard', () => {

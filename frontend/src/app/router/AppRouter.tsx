@@ -12,6 +12,7 @@ import { ResetPasswordPage } from '@/auth/pages/ResetPasswordPage';
 import { VerifyEmailPage } from '@/auth/pages/VerifyEmailPage';
 import { RoutePlaceholder } from '@/components/shared/RoutePlaceholder';
 import { LandingPage } from '@/landing/pages/LandingPage';
+import { AdminAuditLogsPage, AdminDashboardPage, AdminMonitoringPage, AdminUsersPage } from '@/admin/pages/AdminPages';
 
 const DashboardPage = lazy(() =>
   import('@/user/dashboard/pages/DashboardPage').then((m) => ({ default: m.DashboardPage })),
@@ -21,9 +22,9 @@ const ExplorerPage = lazy(() =>
     default: m.ExplorerPage,
   })),
 );
-const AssistantBoundaryPage = lazy(() =>
-  import('@/user/ai-assistant/pages/AssistantBoundaryPage').then((m) => ({
-    default: m.AssistantBoundaryPage,
+const AssistantPage = lazy(() =>
+  import('@/user/ai-assistant/pages/AssistantPage').then((m) => ({
+    default: m.AssistantPage,
   })),
 );
 const ImpactAnalysisBoundaryPage = lazy(() =>
@@ -98,7 +99,7 @@ export function AppRoutes() {
             path="assistant"
             element={
               <Suspense fallback={<RouteLoadingFallback />}>
-                <AssistantBoundaryPage />
+                <AssistantPage />
               </Suspense>
             }
           />
@@ -160,41 +161,25 @@ export function AppRoutes() {
           <Route
             index
             element={
-              <RoutePlaceholder
-                domain="admin"
-                title="Admin Dashboard Boundary"
-                path={ROUTES.ADMIN.DASHBOARD}
-              />
+                <AdminDashboardPage />
             }
           />
           <Route
             path="users"
             element={
-              <RoutePlaceholder
-                domain="admin"
-                title="Admin Users Boundary"
-                path={ROUTES.ADMIN.USERS}
-              />
+              <AdminUsersPage />
             }
           />
           <Route
             path="monitoring"
             element={
-              <RoutePlaceholder
-                domain="admin"
-                title="Admin Monitoring Boundary"
-                path={ROUTES.ADMIN.MONITORING}
-              />
+              <AdminMonitoringPage />
             }
           />
           <Route
             path="audit-logs"
             element={
-              <RoutePlaceholder
-                domain="admin"
-                title="Admin Audit Logs Boundary"
-                path={ROUTES.ADMIN.AUDIT_LOGS}
-              />
+              <AdminAuditLogsPage />
             }
           />
           <Route
